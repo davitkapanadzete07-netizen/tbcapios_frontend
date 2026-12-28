@@ -1,0 +1,193 @@
+.apios-auth {
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --card-border: rgba(226, 194, 144, 0.16);
+  --card-border-hover: rgba(226, 194, 144, 0.55);
+  --accent-light: #e8cfa4;
+  --accent: #c9a063;
+  --text-main: #f4efe6;
+  --text-muted: #9c9aa6;
+
+  min-height: calc(100vh - 70px);
+  display: flex;
+  flex-direction: column;
+  background: #0a0a0f;
+  background-image: radial-gradient(circle at 80% 10%, #241d31 0%, #0a0a0f 55%);
+  color: var(--text-main);
+}
+
+.apios-auth .auth-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.apios-auth .auth-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+  padding: 40px 36px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.apios-auth .auth-tag {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 14px;
+  color: var(--accent-light);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid var(--card-border);
+  background: rgba(201, 160, 99, 0.08);
+  padding: 5px 14px;
+  border-radius: 30px;
+}
+
+.apios-auth .auth-card h1 {
+  text-align: center;
+  font-size: 30px;
+  margin: 0 0 8px;
+  background: linear-gradient(135deg, #f3e2c4 0%, #c9a063 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.apios-auth .auth-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  margin: 0 0 28px;
+}
+
+.apios-auth .form-group {
+  margin-bottom: 18px;
+}
+
+.apios-auth .form-group label {
+  display: block;
+  color: var(--accent-light);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.apios-auth .form-group input {
+  width: 100%;
+  background: rgba(12, 11, 18, 0.78);
+  border: 1px solid var(--card-border);
+  color: var(--text-main);
+  padding: 13px 15px;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.apios-auth .form-group input::placeholder {
+  color: #6f6d79;
+}
+
+.apios-auth .form-group input:focus {
+  border-color: var(--card-border-hover);
+}
+
+.apios-auth .submit-btn {
+  width: 100%;
+  margin-top: 8px;
+  background: linear-gradient(135deg, #e8cfa4 0%, #c9a063 100%);
+  color: #141219;
+  border: none;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.apios-auth .submit-btn:hover {
+  opacity: 0.94;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(201, 160, 99, 0.25);
+}
+
+.apios-auth .switch-mode {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.apios-auth .switch-mode button {
+  background: none;
+  border: none;
+  color: var(--accent-light);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-left: 4px;
+  font-size: 13px;
+}
+
+.apios-auth .message-box {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  min-height: 18px;
+}
+
+.apios-auth .message-box.error {
+  color: #f28482;
+}
+
+.apios-auth .message-box.success {
+  color: #95d5b2;
+}
+
+.apios-auth .site-footer {
+  max-width: 1280px;
+  width: 100%;
+  margin: 20px auto 40px;
+  padding: 0 40px;
+}
+
+.apios-auth .footer-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(226, 194, 144, 0.28), transparent);
+  margin-bottom: 32px;
+}
+
+.apios-auth .footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.apios-auth .footer-col h4 {
+  color: var(--accent-light);
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+
+.apios-auth .footer-col p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .apios-auth .site-footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .apios-auth .auth-card {
+    padding: 32px 24px;
+  }
+}
