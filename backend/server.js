@@ -1,31 +1,52 @@
-import "dotenv/config";
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
+import dotenv from "dotenv";
+import { Product } from "./Product.js";
+import authRouter from "./authRouter.js";
+
+dotenv.config();
 
 const app = express();
+const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
 
-// თუ რეალური როუტები გაქვს, აქ ჩასვი (მაგ. app.use("/api", routes))
-
-const PORT = process.env.PORT || 5000;
-
-app.get("/health", (req, res) => {
-  const dbConnected = mongoose.connection.readyState === 1;
-  res.status(200).json({ ok: true, dbConnected });
+app.get("/", (req, res) => {
+  res.json({ ok: true, service: "tbcapios_backend1" });
 });
 
-app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Server listening on port ${PORT}`);
+app.get("/products", async (req, res) => {
+  try {
+    const products = await Product.find().sort({ createdAt: -1 });
+    res.json(products);
+  } catch (err) {
+    res
+      .status(500)
+      .json({ message: "Failed to load products", error: err.message });
+  }
 });
 
-if (!process.env.MONGODB_URI) {
-  console.error("MongoDB error: MONGODB_URI is missing");
-} else {
-  mongoose
-    .connect(process.env.MONGODB_URI)
-    .then(() => console.log("MongoDB connected"))
-    .catch((err) => console.error("MongoDB error:", err.message));
+app.use("/api/auth", authRouter);
+// app.use("/api/upload", uploadRouter);
+
+async function start() {
+  if (!process.env.MONGODB_URI) {
+    console.error("Missing MONGODB_URI environment variable");
+    process.exit(1);
+  }
+
+  try {
+    await mongoose.connect(process.env.MONGODB_URI);
+    console.log("Connected to MongoDB");
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (err) {
+    console.error("MongoDB connection error:", err.message);
+    process.exit(1);
+  }
 }
+
+start();
